@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEO Satellite Monitoring</title>
+  <style>
+    body {
+      margin: 0;
+      background: #07111f;
+      color: #e5edf8;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 30px;
+      background: #101f33;
+      border-bottom: 1px solid #263a53;
+    }
+    h1 { margin: 0; color: #55b8ff; }
+    main { padding: 30px; }
+    .panel {
+      background: #12243a;
+      border: 1px solid #263a53;
+      border-radius: 12px;
+      padding: 25px;
+      margin-top: 20px;
+    }
+    .status { color: #f0bd55; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LEO Satellite Monitoring</h1>
+    <p>Starlink | OneWeb | Kuiper</p>
+  </header>
+
+  <main>
+    <h2>Global Satellite Tracking Platform</h2>
+    <p>Ground Station: Gif-sur-Yvette, France</p>
+
+    <div class="panel">
+      <h2>Live Monitoring</h2>
+      <p class="status">Connecting Grafana Cloud...</p>
+      <p>Live orbital telemetry and constellation
+      visualisation will appear here.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Monitoring Infrastructure</h2>
+      <p>Data source: CelesTrak</p>
+      <p>Processing: Python + Skyfield</p>
+      <p>Metrics: Prometheus</p>
+      <p>Visualisation: Grafana Cloud</p>
+    </div>
+  </main>
+</body>
+</html>
