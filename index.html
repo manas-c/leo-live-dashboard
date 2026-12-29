@@ -1,32 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LEO Satellite Monitoring</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Live LEO satellite monitoring for Starlink, OneWeb and other low Earth orbit constellations.">
+  <title>LEO Satellite Monitoring | Gif-sur-Yvette, France</title>
   <style>
-    body {
-      margin: 0;
-      background: #07111f;
-      color: #e5edf8;
-      font-family: Arial, sans-serif;
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --panel: #11243a;
+      --panel-border: #263a53;
+      --text: #e8eef7;
+      --muted: #a9b8ca;
+      --accent: #55b8ff;
+      --gold: #f0bd55;
     }
-    header {
-      padding: 30px;
-      background: #101f33;
-      border-bottom: 1px solid #263a53;
-    }
-    h1 { margin: 0; color: #55b8ff; }
-    main { padding: 30px; }
-    .panel {
-      background: #12243a;
-      border: 1px solid #263a53;
-      border-radius: 12px;
-      padding: 25px;
-      margin-top: 20px;
-    }
-    .status { color: #f0bd55; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+    header { padding: 22px clamp(18px, 4vw, 42px); background: #101f33; border-bottom: 1px solid var(--panel-border); }
+    h1 { margin: 0; color: var(--accent); font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    header p { margin: 6px 0 0; color: var(--muted); }
+    main { width: min(1500px, 100%); margin: 0 auto; padding: 26px clamp(14px, 3vw, 32px) 40px; }
+    .intro { margin-bottom: 20px; }
+    .intro h2 { margin: 0 0 4px; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+    .intro p { margin: 0; color: var(--muted); }
+    .panel { overflow: hidden; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+    .panel-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; border-bottom: 1px solid var(--panel-border); }
+    .panel-heading h2 { margin: 0; font-size: 1.15rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    a.action, button.action { display: inline-block; padding: 8px 12px; border: 1px solid #42617f; border-radius: 8px; background: #1a3551; color: var(--text); font: inherit; font-size: .9rem; text-decoration: none; cursor: pointer; }
+    a.action:hover, button.action:hover { background: #244665; }
+    .frame-wrap { width: 100%; height: min(78vh, 1050px); min-height: 560px; background: #0b111a; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: #0b111a; }
+    .note { margin-top: 16px; padding: 14px 16px; color: var(--muted); background: #0d1b2c; border: 1px solid var(--panel-border); border-radius: 10px; font-size: .92rem; }
+    .note strong { color: var(--gold); }
+    footer { padding: 0 18px 24px; color: #8293a8; text-align: center; font-size: .85rem; }
+    @media (max-width: 640px) { .frame-wrap { height: 78vh; min-height: 480px; } .panel-heading { align-items: flex-start; } }
   </style>
 </head>
 <body>
@@ -34,37 +45,36 @@
     <h1>LEO Satellite Monitoring</h1>
     <p>Starlink | OneWeb | Kuiper</p>
   </header>
-
   <main>
-    <h2>Global Satellite Tracking Platform</h2>
-    <p>Ground Station: Gif-sur-Yvette, France</p>
-
-    <div class="panel">
-    <h2>Live LEO Satellite Monitoring</h2>
-
-    <p class="status">
-        Connected to Grafana Cloud public dashboard
-    </p>
-
-    <div class="grafana-container">
-        <iframe
-            src="https://copperfondue61.grafana.net/public-dashboards/379352e22d774b29a77d968e23a2d762?from=now-6h&to=now&timezone=browser&refresh=1m"
-            width="100%"
-            height="900"
-            frameborder="0"
-            loading="lazy"
-            title="LEO Satellite Monitoring Grafana Dashboard">
-        </iframe>
-    </div>
-</div>
-
-    <div class="panel">
-      <h2>Monitoring Infrastructure</h2>
-      <p>Data source: CelesTrak</p>
-      <p>Processing: Python + Skyfield</p>
-      <p>Metrics: Prometheus</p>
-      <p>Visualisation: Grafana Cloud</p>
-    </div>
+    <section class="intro">
+      <h2>Global Satellite Tracking Platform</h2>
+      <p>Ground station: Gif-sur-Yvette, France</p>
+    </section>
+    <section class="panel" aria-label="Live Grafana monitoring dashboard">
+      <div class="panel-heading">
+        <h2>Live Monitoring Dashboard</h2>
+        <div class="actions">
+          <button class="action" type="button" id="reloadDashboard">Reload dashboard</button>
+          <a class="action" href="https://copperfondue61.grafana.net/public-dashboards/379352e22d774b29a77d968e23a2d762" target="_blank" rel="noopener noreferrer">Open full dashboard ↗</a>
+        </div>
+      </div>
+      <div class="frame-wrap">
+        <iframe id="grafanaDashboard"
+          src="https://copperfondue61.grafana.net/public-dashboards/379352e22d774b29a77d968e23a2d762?from=now-6h&amp;to=now&amp;timezone=browser&amp;refresh=1m"
+          title="Live LEO satellite monitoring dashboard" loading="eager"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </section>
+    <div class="note"><strong>Data note:</strong> Charts are served directly by your Grafana Cloud public dashboard. This page does not collect or calculate satellite telemetry itself. Dashboard updates depend on the Grafana refresh setting and the data arriving from your exporter.</div>
   </main>
+  <footer>LEO Satellite Monitoring · Gif-sur-Yvette, France</footer>
+  <script>
+    document.getElementById("reloadDashboard").addEventListener("click", function () {
+      const frame = document.getElementById("grafanaDashboard");
+      const currentSrc = frame.src;
+      frame.src = "about:blank";
+      window.setTimeout(function () { frame.src = currentSrc; }, 100);
+    });
+  </script>
 </body>
 </html>
