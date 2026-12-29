@@ -40,11 +40,23 @@
     <p>Ground Station: Gif-sur-Yvette, France</p>
 
     <div class="panel">
-      <h2>Live Monitoring</h2>
-      <p class="status">Connecting Grafana Cloud...</p>
-      <p>Live orbital telemetry and constellation
-      visualisation will appear here.</p>
+    <h2>Live LEO Satellite Monitoring</h2>
+
+    <p class="status">
+        Connected to Grafana Cloud public dashboard
+    </p>
+
+    <div class="grafana-container">
+        <iframe
+            src="https://copperfondue61.grafana.net/public-dashboards/379352e22d774b29a77d968e23a2d762?from=now-6h&to=now&timezone=browser&refresh=1m"
+            width="100%"
+            height="900"
+            frameborder="0"
+            loading="lazy"
+            title="LEO Satellite Monitoring Grafana Dashboard">
+        </iframe>
     </div>
+</div>
 
     <div class="panel">
       <h2>Monitoring Infrastructure</h2>
